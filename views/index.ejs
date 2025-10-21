@@ -1,0 +1,24 @@
+
+
+<div class="container">
+    <h1>Chat Room</h1>
+
+    <div class="chat-list" id="chatList">
+        <% chats.forEach(chat => { %>
+            <div class="chat <%= chat.from === 'You' ? 'from' : 'to' %>">
+                <div><strong><%= chat.from %>:</strong> <%= chat.message %></div>
+                <div class="meta"><%= chat.created_at.toLocaleString() %></div>
+            </div>
+        <% }) %>
+    </div>
+
+    <a href="/chats/new" class="add-chat-btn">Add New Chat</a>
+</div>
+
+<script>
+    // Scroll chat container to the bottom
+    const chatList = document.getElementById('chatList');
+    chatList.scrollTop = chatList.scrollHeight;
+</script>
+
+
